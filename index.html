@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<!--
+  ================================================================
+  WEB DESIGN & DEVELOPMENT — UNITS 0–5 EXAM (100 questions)
+  ================================================================
+  Open this file in your BROWSER to take the exam.
+
+  HOW TO ANSWER
+    1. Type your name in the box at the top of the page.
+    2. Click "Save my answers" FIRST and save over THIS index.html
+       file in your exam repo folder (replace it).
+    3. Click your answer for each question. Every click auto-saves.
+       Refreshed? Click "Save my answers" once to turn auto-save back on.
+
+  HOW TO SUBMIT
+    git add .
+    git commit -m "Finished Units 0-5 exam"
+    git push
+    Then post your GitHub repo link in Teams.
+
+  Saved answers show up in this file as the word  checked , like:
+    <input type="radio" name="q12" value="B" checked="">
+  Do NOT rename this file or move it into a folder.
+  ================================================================
+-->
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Units 0–5 Exam · Web Design &amp; Development</title>
+  <style>
+    :root {
+      --navy: #1F3864;
+      --navy-dark: #1E2761;
+      --light-blue: #CADCFC;
+      --pale: #F3F7FF;
+      --ink: #1b1f2a;
+      --muted: #5a6275;
+      --line: #d5deef;
+      --warn: #a14a00;
+      --warn-bg: #fff3e0;
+      --bad: #b00020;
+      --good: #1d6b3a;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      background: var(--pale);
+      color: var(--ink);
+      font-family: Calibri, Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.5;
+    }
+    h1, h2, h3 { font-family: Cambria, Georgia, serif; }
+
+    /* ---------- header ---------- */
+    .top {
+      background: var(--navy);
+      color: #fff;
+      padding: 28px 16px 24px;
+    }
+    .top .wrap { max-width: 860px; margin: 0 auto; }
+    .top h1 { margin: 0 0 4px; font-size: 1.9rem; }
+    .top p { margin: 0; color: var(--light-blue); }
+    .name-line {
+      margin-top: 16px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(202,220,252,.35);
+      border-radius: 8px;
+      padding: 10px 14px;
+    }
+    .name-line { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+    #student-name {
+      flex: 1 1 220px;
+      font: inherit;
+      font-weight: 700;
+      padding: 6px 10px;
+      border: 2px solid var(--light-blue);
+      border-radius: 6px;
+      color: var(--navy-dark);
+    }
+    #student-name.missing { border-color: #ffd58a; background: #fff8e8; }
+    .save-btn {
+      background: var(--navy);
+      color: #fff;
+      border: 0;
+      border-radius: 8px;
+      padding: 8px 16px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .save-btn:hover { background: var(--navy-dark); }
+    .save-status { font-size: .9rem; font-weight: 700; }
+    .save-status.unsaved { color: var(--warn); }
+    .save-status.saved { color: var(--good); }
+    .big-save { font-size: 1.1rem; padding: 12px 22px; }
+
+    /* ---------- sticky progress ---------- */
+    .progress {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: #fff;
+      border-bottom: 3px solid var(--light-blue);
+      box-shadow: 0 2px 8px rgba(31,56,100,.08);
+    }
+    .progress .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+      align-items: center;
+    }
+    .bar { flex: 1 1 200px; height: 10px; background: var(--light-blue); border-radius: 99px; overflow: hidden; }
+    .bar span { display: block; height: 100%; width: 0; background: var(--navy); transition: width .3s; }
+    #count { font-weight: 700; color: var(--navy); white-space: nowrap; }
+    #todo { flex-basis: 100%; font-size: .9rem; color: var(--muted); max-height: 3.2em; overflow: auto; }
+    #todo a { color: var(--navy); margin-right: 6px; }
+    #todo .double { color: var(--bad); font-weight: 700; }
+
+    /* ---------- main ---------- */
+    main { max-width: 860px; margin: 0 auto; padding: 24px 16px 60px; }
+    .card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 18px 22px;
+      margin-bottom: 20px;
+    }
+    .card h2 { margin-top: 0; color: var(--navy); font-size: 1.3rem; }
+    .example {
+      background: var(--navy-dark);
+      color: #e8eefc;
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: .95rem;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .example b { color: #ffd58a; }
+    .toc { columns: 2 240px; padding-left: 20px; margin: 0; }
+    .toc span { color: var(--muted); font-size: .9rem; }
+    .toc a { color: var(--navy); }
+
+    .unit > h2 {
+      color: #fff;
+      background: var(--navy);
+      border-radius: 10px;
+      padding: 12px 18px;
+      margin: 36px 0 16px;
+      font-size: 1.35rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 4px 12px;
+    }
+    .range { font-family: Calibri, Arial, sans-serif; font-size: .95rem; color: var(--light-blue); font-weight: 400; }
+
+    .question {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--light-blue);
+      border-radius: 10px;
+      padding: 14px 18px 8px;
+      margin-bottom: 14px;
+    }
+    .question.answered { border-left-color: var(--navy); }
+    .question.double { border-left-color: var(--bad); background: #fff6f7; }
+    .question h3 { font-size: 1.08rem; margin: 0 0 10px; line-height: 1.4; }
+    .question h3 .num { color: var(--navy); }
+    .question pre {
+      background: var(--navy-dark);
+      color: #e8eefc;
+      border-radius: 8px;
+      padding: 12px 14px;
+      overflow-x: auto;
+      font-size: .92rem;
+      margin: 0 0 10px;
+    }
+    .question pre code { background: none; color: inherit; padding: 0; }
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: .92em;
+      background: #eef3fc;
+      color: var(--navy-dark);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    .choices { list-style: none; padding: 0; margin: 0; }
+    .choices li { margin: 0 0 6px; }
+    .choices label {
+      display: flex;
+      gap: 8px;
+      align-items: baseline;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .choices label:hover { background: var(--pale); border-color: var(--line); }
+    .choices input { flex: none; transform: translateY(2px); cursor: pointer; }
+    .letter { font-weight: 700; color: var(--navy); flex: none; }
+    .choices li:has(input:checked) label {
+      background: var(--light-blue);
+      border-color: var(--navy);
+    }
+    .double-note { color: var(--bad); font-weight: 700; font-size: .9rem; margin: 0 0 8px; }
+
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      max-width: calc(100% - 32px);
+      background: var(--warn-bg);
+      color: var(--warn);
+      border: 2px solid var(--warn);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s, transform .2s;
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    footer.submit h2 { color: var(--navy); }
+  </style>
+</head>
+<body>
+
+  <header class="top">
+    <div class="wrap">
+      <h1>Units 0–5 Exam</h1>
+      <p>Web Design &amp; Development · 100 questions</p>
+
+      <p class="name-line">
+        <label for="student-name">Your first and last name:</label>
+        <input type="text" id="student-name" value="Tobias Shumard" autocomplete="off" placeholder="Type your name">
+      </p>
+    </div>
+  </header>
+
+  <div class="progress" aria-live="polite">
+    <div class="wrap">
+      <span id="count">0 / 100 answered</span>
+      <div class="bar"><span id="bar-fill"></span></div>
+      <button type="button" class="save-btn">💾 Save my answers</button>
+      <span class="save-status" id="save-status"></span>
+      <div id="todo"></div>
+    </div>
+  </div>
+
+  <main>
+    <section class="card">
+      <h2>How to answer</h2>
+      <ol>
+        <li>Type your name in the box at the top.</li>
+        <li><strong>Before you answer anything</strong>, click <strong>💾 Save my answers</strong>. Pick the <code>index.html</code> file in your exam repo folder (this same file), and choose <strong>Replace</strong> / <strong>Save changes</strong> when it asks.</li>
+        <li>Now the top bar says <strong>Auto-save on</strong>. Click your answer for each question. Every click saves to your file automatically. Your pick turns light blue, and the numbers under the bar link to questions you haven't answered yet.</li>
+      </ol>
+      <p><strong>Refreshed the page or closed it?</strong> No problem — your answers are in the file. Click <strong>💾 Save my answers</strong> once to turn auto-save back on, and choose <strong>Allow</strong> if the browser asks.</p>
+      <p>If your browser downloads the file instead of saving it, there's no auto-save. Click Save when you finish, then move <code>index.html</code> from <em>Downloads</em> into your repo folder and replace the old one.</p>
+      <p>Want to check that it worked? Open <code>index.html</code> in your editor. Each answer you picked has the word <code>checked</code> in its <code>&lt;input&gt;</code>:</p>
+      <div class="example">&lt;input type="radio" name="q12" value="B" <b>checked=""</b>&gt;</div>
+    </section>
+
+    <nav class="card" aria-label="Exam sections">
+      <h2>Sections</h2>
+      <ol class="toc">
+        <li><a href="#unit-0">Unit 0 · Foundations &amp; Professional Practices</a> <span>(1–10)</span></li>
+        <li><a href="#unit-1">Unit 1 · HTML Structure &amp; Content</a> <span>(11–24)</span></li>
+        <li><a href="#unit-2">Unit 2 · Head Section &amp; CSS Fundamentals</a> <span>(25–38)</span></li>
+        <li><a href="#unit-3">Unit 3 · Advanced CSS Selectors</a> <span>(39–48)</span></li>
+        <li><a href="#unit-4">JavaScript Fundamentals</a> <span>(49–58)</span></li>
+        <li><a href="#unit-5">Unit 4 · UX/UI Design Theory</a> <span>(59–72)</span></li>
+        <li><a href="#unit-6">Unit 5 · Page Layout &amp; Positioning</a> <span>(73–100)</span></li>
+      </ol>
+    </nav>
+
+    <!-- ============================================================
+         UNIT 0 · FOUNDATIONS & PROFESSIONAL PRACTICES  (Questions 1–10)
+         ============================================================ -->
+    <section class="unit" id="unit-0">
+      <h2>Unit 0 · Foundations &amp; Professional Practices <span class="range">Questions 1–10</span></h2>
+
+      <!-- ---------- Question 1 ---------- -->
+      <article class="question" id="q1">
+        <h3><span class="num">1.</span> Which filename follows industry-standard naming conventions for a web page?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q1" value="A"> <span class="letter">A.</span> <code>CLUB_EVENTS!.html</code></label></li>
+          <li><label><input type="radio" name="q1" value="B"> <span class="letter">B.</span> <code>club events page.HTML</code></label></li>
+          <li><label><input type="radio" name="q1" value="C"> <span class="letter">C.</span> <code>Club Events.html</code></label></li>
+          <li><label><input type="radio" name="q1" value="D" checked=""> <span class="letter">D.</span> <code>club-events.html</code></label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 2 ---------- -->
+      <article class="question" id="q2">
+        <h3><span class="num">2.</span> In the URL <code>https://www.webdesignclub.org/events/spring.html</code>, what is the domain?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q2" value="A"> <span class="letter">A.</span> <code>spring.html</code></label></li>
+          <li><label><input type="radio" name="q2" value="B"> <span class="letter">B.</span> <code>/events/spring.html</code></label></li>
+          <li><label><input type="radio" name="q2" value="C"> <span class="letter">C.</span> <code>https://</code></label></li>
+          <li><label><input type="radio" name="q2" value="D" checked=""> <span class="letter">D.</span> <code>www.webdesignclub.org</code></label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 3 ---------- -->
+      <article class="question" id="q3">
+        <h3><span class="num">3.</span> What is the main difference between HTTP and HTTPS?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q3" value="A"> <span class="letter">A.</span> HTTPS only works on mobile devices</label></li>
+          <li><label><input type="radio" name="q3" value="B"> <span class="letter">B.</span> HTTP can only display text, not images</label></li>
+          <li><label><input type="radio" name="q3" value="C" checked=""> <span class="letter">C.</span> HTTPS encrypts the data sent between the browser and the server</label></li>
+          <li><label><input type="radio" name="q3" value="D"> <span class="letter">D.</span> HTTPS compresses images so pages load faster</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 4 ---------- -->
+      <article class="question" id="q4">
+        <h3><span class="num">4.</span> <code>index.html</code> and an <code>images</code> folder are in the same project folder. Which <code>src</code> is a relative path to <code>logo.png</code> inside <code>images</code>?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q4" value="A" checked=""> <span class="letter">A.</span> <code>images/logo.png</code></label></li>
+          <li><label><input type="radio" name="q4" value="B"> <span class="letter">B.</span> <code>logo.png/images</code></label></li>
+          <li><label><input type="radio" name="q4" value="C"> <span class="letter">C.</span> <code>C:\Users\student\site\images\logo.png</code></label></li>
+          <li><label><input type="radio" name="q4" value="D"> <span class="letter">D.</span> <code>https://webdesignclub.org/images/logo.png</code></label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 5 ---------- -->
+      <article class="question" id="q5">
+        <h3><span class="num">5.</span> A page works on your computer, but the image breaks after you deploy it. The code is <code>src="C:\Users\student\site\logo.png"</code>. Why?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q5" value="A" checked=""> <span class="letter">A.</span> The path points to a folder on your computer that does not exist on the web server</label></li>
+          <li><label><input type="radio" name="q5" value="B"> <span class="letter">B.</span> Images only work when the page uses HTTP</label></li>
+          <li><label><input type="radio" name="q5" value="C"> <span class="letter">C.</span> Web servers cannot display PNG files</label></li>
+          <li><label><input type="radio" name="q5" value="D"> <span class="letter">D.</span> File names must be written in all capital letters on a server</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 6 ---------- -->
+      <article class="question" id="q6">
+        <h3><span class="num">6.</span> In the client-server relationship, what does the client (the browser) do?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q6" value="A" checked=""> <span class="letter">A.</span> Requests files, and the server responds by sending them</label></li>
+          <li><label><input type="radio" name="q6" value="B"> <span class="letter">B.</span> Validates the HTML before it is published</label></li>
+          <li><label><input type="radio" name="q6" value="C"> <span class="letter">C.</span> Registers the domain name for the site</label></li>
+          <li><label><input type="radio" name="q6" value="D"> <span class="letter">D.</span> Stores the website files and sends them to other computers</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 7 ---------- -->
+      <article class="question" id="q7">
+        <h3><span class="num">7.</span> What is the difference between a domain name and web hosting?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q7" value="A"> <span class="letter">A.</span> A domain is only needed for HTTPS sites; hosting is only needed for HTTP sites</label></li>
+          <li><label><input type="radio" name="q7" value="B"> <span class="letter">B.</span> They are two names for the same thing</label></li>
+          <li><label><input type="radio" name="q7" value="C"> <span class="letter">C.</span> The domain stores the files; hosting is the address people type</label></li>
+          <li><label><input type="radio" name="q7" value="D" checked=""> <span class="letter">D.</span> The domain is the site's address; hosting is the server space that stores and serves the files</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 8 ---------- -->
+      <article class="question" id="q8">
+        <h3><span class="num">8.</span> What is the purpose of running your code through an HTML/CSS validator?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q8" value="A"> <span class="letter">A.</span> To make the page load faster automatically</label></li>
+          <li><label><input type="radio" name="q8" value="B" checked=""> <span class="letter">B.</span> To find syntax errors and code that does not follow web standards</label></li>
+          <li><label><input type="radio" name="q8" value="C"> <span class="letter">C.</span> To upload the site to a web host</label></li>
+          <li><label><input type="radio" name="q8" value="D"> <span class="letter">D.</span> To check the spelling of the page's text</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 9 ---------- -->
+      <article class="question" id="q9">
+        <h3><span class="num">9.</span> You edited your files and ran <code>git add .</code> — which commands save a snapshot and send it to GitHub, in order?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q9" value="A" checked=""> <span class="letter">A.</span> <code>git commit -m "message"</code> then <code>git push</code></label></li>
+          <li><label><input type="radio" name="q9" value="B"> <span class="letter">B.</span> <code>git init</code> then <code>git pull</code></label></li>
+          <li><label><input type="radio" name="q9" value="C"> <span class="letter">C.</span> <code>git pull</code> then <code>git clone</code></label></li>
+          <li><label><input type="radio" name="q9" value="D"> <span class="letter">D.</span> <code>git push</code> then <code>git commit -m "message"</code></label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 10 ---------- -->
+      <article class="question" id="q10">
+        <h3><span class="num">10.</span> What does <code>git pull</code> do?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q10" value="A"> <span class="letter">A.</span> Uploads your local commits to GitHub</label></li>
+          <li><label><input type="radio" name="q10" value="B"> <span class="letter">B.</span> Creates a brand-new, empty repository</label></li>
+          <li><label><input type="radio" name="q10" value="C" checked=""> <span class="letter">C.</span> Downloads changes from the remote repository and merges them into your local copy</label></li>
+          <li><label><input type="radio" name="q10" value="D"> <span class="letter">D.</span> Deletes the remote repository</label></li>
+        </ol>
+      </article>
+    </section>
+
+    <!-- ============================================================
+         UNIT 1 · HTML STRUCTURE & CONTENT  (Questions 11–24)
+         ============================================================ -->
+    <section class="unit" id="unit-1">
+      <h2>Unit 1 · HTML Structure &amp; Content <span class="range">Questions 11–24</span></h2>
+
+      <!-- ---------- Question 11 ---------- -->
+      <article class="question" id="q11">
+        <h3><span class="num">11.</span> What does <code>&lt;!DOCTYPE html&gt;</code> tell the browser?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q11" value="A"> <span class="letter">A.</span> Where the CSS file is located</label></li>
+          <li><label><input type="radio" name="q11" value="B" checked=""> <span class="letter">B.</span> The document is an HTML5 page</label></li>
+          <li><label><input type="radio" name="q11" value="C"> <span class="letter">C.</span> Where the visible content of the page begins</label></li>
+          <li><label><input type="radio" name="q11" value="D"> <span class="letter">D.</span> The title to show in the browser tab</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 12 ---------- -->
+      <article class="question" id="q12">
+        <h3><span class="num">12.</span> Which element holds all of the content visitors actually see on the page?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q12" value="A"> <span class="letter">A.</span> <code>&lt;meta&gt;</code></label></li>
+          <li><label><input type="radio" name="q12" value="B" checked=""> <span class="letter">B.</span> <code>&lt;body&gt;</code></label></li>
+          <li><label><input type="radio" name="q12" value="C"> <span class="letter">C.</span> <code>&lt;head&gt;</code></label></li>
+          <li><label><input type="radio" name="q12" value="D"> <span class="letter">D.</span> <code>&lt;title&gt;</code></label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 13 ---------- -->
+      <article class="question" id="q13">
+        <h3><span class="num">13.</span> Which is a correct HTML comment?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q13" value="A"> <span class="letter">A.</span> <code># Navigation starts here</code></label></li>
+          <li><label><input type="radio" name="q13" value="B"> <span class="letter">B.</span> <code>/* Navigation starts here */</code></label></li>
+          <li><label><input type="radio" name="q13" value="C" checked=""> <span class="letter">C.</span> <code>// Navigation starts here</code></label></li>
+          <li><label><input type="radio" name="q13" value="D"> <span class="letter">D.</span> <code>&lt;!-- Navigation starts here --&gt;</code></label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 14 ---------- -->
+      <article class="question" id="q14">
+        <h3><span class="num">14.</span> Which markup creates a bulleted list?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q14" value="A"> <span class="letter">A.</span> <code>&lt;ul&gt;</code> with <code>&lt;item&gt;</code> items</label></li>
+          <li><label><input type="radio" name="q14" value="B"> <span class="letter">B.</span> <code>&lt;list&gt;</code> with <code>&lt;item&gt;</code> items</label></li>
+          <li><label><input type="radio" name="q14" value="C"> <span class="letter">C.</span> <code>&lt;ul&gt;</code> with <code>&lt;li&gt;</code> items</label></li>
+          <li><label><input type="radio" name="q14" value="D" checked=""> <span class="letter">D.</span> <code>&lt;ol&gt;</code> with <code>&lt;li&gt;</code> items</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 15 ---------- -->
+      <article class="question" id="q15">
+        <h3><span class="num">15.</span> Which attribute makes a link open in a new tab?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q15" value="A"> <span class="letter">A.</span> <code>window="new"</code></label></li>
+          <li><label><input type="radio" name="q15" value="B"> <span class="letter">B.</span> <code>rel="newtab"</code></label></li>
+          <li><label><input type="radio" name="q15" value="C"> <span class="letter">C.</span> <code>target="_self"</code></label></li>
+          <li><label><input type="radio" name="q15" value="D" checked=""> <span class="letter">D.</span> <code>target="_blank"</code></label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 16 ---------- -->
+      <article class="question" id="q16">
+        <h3><span class="num">16.</span> The Events section has <code>id="events"</code>. Which link jumps to it on the same page?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q16" value="A"> <span class="letter">A.</span> <code>&lt;a href="events"&gt;</code></label></li>
+          <li><label><input type="radio" name="q16" value="B"> <span class="letter">B.</span> <code>&lt;a id="#events"&gt;</code></label></li>
+          <li><label><input type="radio" name="q16" value="C" checked=""> <span class="letter">C.</span> <code>&lt;a href="id:events"&gt;</code></label></li>
+          <li><label><input type="radio" name="q16" value="D"> <span class="letter">D.</span> <code>&lt;a href="#events"&gt;</code></label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 17 ---------- -->
+      <article class="question" id="q17">
+        <h3><span class="num">17.</span> Which link opens the visitor's email program to send a message to the club?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q17" value="A"> <span class="letter">A.</span> <code>&lt;a href="send:club@school.org"&gt;</code></label></li>
+          <li><label><input type="radio" name="q17" value="B" checked=""> <span class="letter">B.</span> <code>&lt;a href="mailto:club@school.org"&gt;</code></label></li>
+          <li><label><input type="radio" name="q17" value="C"> <span class="letter">C.</span> <code>&lt;a href="email:club@school.org"&gt;</code></label></li>
+          <li><label><input type="radio" name="q17" value="D"> <span class="letter">D.</span> <code>&lt;a href="club@school.org"&gt;</code></label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 18 ---------- -->
+      <article class="question" id="q18">
+        <h3><span class="num">18.</span> Which two attributes should every <code>&lt;img&gt;</code> tag have?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q18" value="A"> <span class="letter">A.</span> <code>link</code> and <code>text</code></label></li>
+          <li><label><input type="radio" name="q18" value="B" checked=""> <span class="letter">B.</span> <code>src</code> and <code>alt</code></label></li>
+          <li><label><input type="radio" name="q18" value="C"> <span class="letter">C.</span> <code>href</code> and <code>title</code></label></li>
+          <li><label><input type="radio" name="q18" value="D"> <span class="letter">D.</span> <code>source</code> and <code>name</code></label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 19 ---------- -->
+      <article class="question" id="q19">
+        <h3><span class="num">19.</span> What is the purpose of <code>srcset</code> and the <code>&lt;picture&gt;</code> element?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q19" value="A" checked=""> <span class="letter">A.</span> They let the browser choose the best image file for the screen size</label></li>
+          <li><label><input type="radio" name="q19" value="B"> <span class="letter">B.</span> They turn an image into a link</label></li>
+          <li><label><input type="radio" name="q19" value="C"> <span class="letter">C.</span> They animate an image when the page loads</label></li>
+          <li><label><input type="radio" name="q19" value="D"> <span class="letter">D.</span> They add a caption beneath an image</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 20 ---------- -->
+      <article class="question" id="q20">
+        <h3><span class="num">20.</span> Which code correctly turns an image into a link?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q20" value="A" checked=""> <span class="letter">A.</span> <code>&lt;img src="flyer.jpg"&gt;&lt;a href="events.html"&gt;&lt;/img&gt;&lt;/a&gt;</code></label></li>
+          <li><label><input type="radio" name="q20" value="B"> <span class="letter">B.</span> <code>&lt;a href="events.html"&gt;&lt;img src="flyer.jpg" alt="Event flyer"&gt;&lt;/a&gt;</code></label></li>
+          <li><label><input type="radio" name="q20" value="C"> <span class="letter">C.</span> <code>&lt;link href="events.html"&gt;&lt;img src="flyer.jpg"&gt;&lt;/link&gt;</code></label></li>
+          <li><label><input type="radio" name="q20" value="D"> <span class="letter">D.</span> <code>&lt;img src="flyer.jpg" href="events.html" alt="Event flyer"&gt;</code></label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 21 ---------- -->
+      <article class="question" id="q21">
+        <h3><span class="num">21.</span> What is the difference between <code>&lt;div&gt;</code> and <code>&lt;span&gt;</code>?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q21" value="A" checked=""> <span class="letter">A.</span> <code>&lt;div&gt;</code> is block-level; <code>&lt;span&gt;</code> is inline</label></li>
+          <li><label><input type="radio" name="q21" value="B"> <span class="letter">B.</span> There is no difference</label></li>
+          <li><label><input type="radio" name="q21" value="C"> <span class="letter">C.</span> <code>&lt;span&gt;</code> can only hold images</label></li>
+          <li><label><input type="radio" name="q21" value="D"> <span class="letter">D.</span> <code>&lt;div&gt;</code> is inline; <code>&lt;span&gt;</code> is block-level</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 22 ---------- -->
+      <article class="question" id="q22">
+        <h3><span class="num">22.</span> Which semantic element best fits a self-contained piece of content, like a single club news post?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q22" value="A"> <span class="letter">A.</span> <code>&lt;header&gt;</code></label></li>
+          <li><label><input type="radio" name="q22" value="B"> <span class="letter">B.</span> <code>&lt;footer&gt;</code></label></li>
+          <li><label><input type="radio" name="q22" value="C"> <span class="letter">C.</span> <code>&lt;nav&gt;</code></label></li>
+          <li><label><input type="radio" name="q22" value="D" checked=""> <span class="letter">D.</span> <code>&lt;article&gt;</code></label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 23 ---------- -->
+      <article class="question" id="q23">
+        <h3><span class="num">23.</span> How is a <code>&lt;label&gt;</code> connected to its form control?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q23" value="A"> <span class="letter">A.</span> The label is placed after the closing <code>&lt;/form&gt;</code> tag</label></li>
+          <li><label><input type="radio" name="q23" value="B"> <span class="letter">B.</span> The label's <code>for</code> value matches the input's <code>id</code></label></li>
+          <li><label><input type="radio" name="q23" value="C" checked=""> <span class="letter">C.</span> The label's <code>name</code> value matches the input's <code>class</code></label></li>
+          <li><label><input type="radio" name="q23" value="D"> <span class="letter">D.</span> The label's <code>id</code> value matches the input's <code>type</code></label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 24 ---------- -->
+      <article class="question" id="q24">
+        <h3><span class="num">24.</span> Which attribute stops a form from submitting until a field is filled in?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q24" value="A"> <span class="letter">A.</span> <code>value</code></label></li>
+          <li><label><input type="radio" name="q24" value="B"> <span class="letter">B.</span> <code>placeholder</code></label></li>
+          <li><label><input type="radio" name="q24" value="C" checked=""> <span class="letter">C.</span> <code>required</code></label></li>
+          <li><label><input type="radio" name="q24" value="D"> <span class="letter">D.</span> <code>checked</code></label></li>
+        </ol>
+      </article>
+    </section>
+
+    <!-- ============================================================
+         UNIT 2 · HEAD SECTION & CSS FUNDAMENTALS  (Questions 25–38)
+         ============================================================ -->
+    <section class="unit" id="unit-2">
+      <h2>Unit 2 · Head Section &amp; CSS Fundamentals <span class="range">Questions 25–38</span></h2>
+
+      <!-- ---------- Question 25 ---------- -->
+      <article class="question" id="q25">
+        <h3><span class="num">25.</span> Where does the <code>&lt;title&gt;</code> element go, and where does its text appear?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q25" value="A" checked=""> <span class="letter">A.</span> Inside <code>&lt;head&gt;</code>; it appears in the browser tab</label></li>
+          <li><label><input type="radio" name="q25" value="B"> <span class="letter">B.</span> Inside <code>&lt;body&gt;</code>; it appears as the top heading</label></li>
+          <li><label><input type="radio" name="q25" value="C"> <span class="letter">C.</span> Inside <code>&lt;footer&gt;</code>; it appears at the bottom of the page</label></li>
+          <li><label><input type="radio" name="q25" value="D"> <span class="letter">D.</span> Inside <code>&lt;nav&gt;</code>; it appears in the menu</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 26 ---------- -->
+      <article class="question" id="q26">
+        <h3><span class="num">26.</span> Which line links an external stylesheet?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q26" value="A"> <span class="letter">A.</span> <code>&lt;css href="css/styles.css"&gt;</code></label></li>
+          <li><label><input type="radio" name="q26" value="B"> <span class="letter">B.</span> <code>&lt;style src="css/styles.css"&gt;&lt;/style&gt;</code></label></li>
+          <li><label><input type="radio" name="q26" value="C" checked=""> <span class="letter">C.</span> <code>&lt;link rel="stylesheet" href="css/styles.css"&gt;</code></label></li>
+          <li><label><input type="radio" name="q26" value="D"> <span class="letter">D.</span> <code>&lt;script href="css/styles.css"&gt;&lt;/script&gt;</code></label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 27 ---------- -->
+      <article class="question" id="q27">
+        <h3><span class="num">27.</span> What does <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code> do?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q27" value="A"> <span class="letter">A.</span> Sets the language of the page</label></li>
+          <li><label><input type="radio" name="q27" value="B"> <span class="letter">B.</span> Sets the page's character encoding</label></li>
+          <li><label><input type="radio" name="q27" value="C"> <span class="letter">C.</span> Gives search engines a summary of the page</label></li>
+          <li><label><input type="radio" name="q27" value="D" checked=""> <span class="letter">D.</span> Makes the page fit the width of the device's screen, especially on phones</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 28 ---------- -->
+      <article class="question" id="q28">
+        <h3><span class="num">28.</span> Why do we include <code>&lt;meta charset="UTF-8"&gt;</code>?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q28" value="A"> <span class="letter">A.</span> So the CSS file loads before the HTML</label></li>
+          <li><label><input type="radio" name="q28" value="B" checked=""> <span class="letter">B.</span> So letters, symbols, and emoji display correctly</label></li>
+          <li><label><input type="radio" name="q28" value="C"> <span class="letter">C.</span> So the page scales correctly on phones</label></li>
+          <li><label><input type="radio" name="q28" value="D"> <span class="letter">D.</span> So the page works over HTTPS</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 29 ---------- -->
+      <article class="question" id="q29">
+        <h3><span class="num">29.</span> Which line correctly declares that a page is written in English?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q29" value="A"> <span class="letter">A.</span> <code>&lt;meta lang="en"&gt;</code> placed inside <code>&lt;body&gt;</code></label></li>
+          <li><label><input type="radio" name="q29" value="B"> <span class="letter">B.</span> <code>&lt;title lang="en"&gt;</code></label></li>
+          <li><label><input type="radio" name="q29" value="C"> <span class="letter">C.</span> <code>&lt;body language="english"&gt;</code></label></li>
+          <li><label><input type="radio" name="q29" value="D" checked=""> <span class="letter">D.</span> <code>&lt;html lang="en"&gt;</code></label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 30 ---------- -->
+      <article class="question" id="q30">
+        <h3><span class="num">30.</span> What is a meta description mainly used for?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q30" value="A"> <span class="letter">A.</span> The text that appears in the browser tab</label></li>
+          <li><label><input type="radio" name="q30" value="B"> <span class="letter">B.</span> A comment that only developers can see</label></li>
+          <li><label><input type="radio" name="q30" value="C" checked=""> <span class="letter">C.</span> A short summary of the page that search engines can show in results</label></li>
+          <li><label><input type="radio" name="q30" value="D"> <span class="letter">D.</span> Alternative text for the page's images</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 31 ---------- -->
+      <article class="question" id="q31">
+        <h3><span class="num">31.</span> In the rule <code>h1 { color: navy; }</code>, what is <code>color</code>?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q31" value="A" checked=""> <span class="letter">A.</span> The property</label></li>
+          <li><label><input type="radio" name="q31" value="B"> <span class="letter">B.</span> The selector</label></li>
+          <li><label><input type="radio" name="q31" value="C"> <span class="letter">C.</span> The element</label></li>
+          <li><label><input type="radio" name="q31" value="D"> <span class="letter">D.</span> The value</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 32 ---------- -->
+      <article class="question" id="q32">
+        <h3><span class="num">32.</span> Why are external stylesheets usually better than inline or embedded styles?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q32" value="A"> <span class="letter">A.</span> External styles always override every other rule</label></li>
+          <li><label><input type="radio" name="q32" value="B"> <span class="letter">B.</span> Inline styles are not valid HTML</label></li>
+          <li><label><input type="radio" name="q32" value="C" checked=""> <span class="letter">C.</span> One CSS file can style every page, and content stays separate from design</label></li>
+          <li><label><input type="radio" name="q32" value="D"> <span class="letter">D.</span> External stylesheets make images load faster</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 33 ---------- -->
+      <article class="question" id="q33">
+        <h3><span class="num">33.</span> Which color value includes transparency?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q33" value="A" checked=""> <span class="letter">A.</span> <code>rgba(31, 56, 100, 0.5)</code></label></li>
+          <li><label><input type="radio" name="q33" value="B"> <span class="letter">B.</span> <code>navy</code></label></li>
+          <li><label><input type="radio" name="q33" value="C"> <span class="letter">C.</span> <code>rgb(31, 56, 100)</code></label></li>
+          <li><label><input type="radio" name="q33" value="D"> <span class="letter">D.</span> <code>#1F3864</code></label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 34 ---------- -->
+      <article class="question" id="q34">
+        <h3><span class="num">34.</span> Which selector targets every element with <code>class="highlight"</code>?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q34" value="A" checked=""> <span class="letter">A.</span> <code>*highlight</code></label></li>
+          <li><label><input type="radio" name="q34" value="B"> <span class="letter">B.</span> <code>#highlight</code></label></li>
+          <li><label><input type="radio" name="q34" value="C"> <span class="letter">C.</span> <code>.highlight</code></label></li>
+          <li><label><input type="radio" name="q34" value="D"> <span class="letter">D.</span> <code>highlight</code></label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 35 ---------- -->
+      <article class="question" id="q35">
+        <h3><span class="num">35.</span> When should you use an ID instead of a class?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q35" value="A"> <span class="letter">A.</span> When the same style is used on many elements</label></li>
+          <li><label><input type="radio" name="q35" value="B"> <span class="letter">B.</span> Whenever the element is a heading</label></li>
+          <li><label><input type="radio" name="q35" value="C"> <span class="letter">C.</span> Never — IDs are not allowed in CSS</label></li>
+          <li><label><input type="radio" name="q35" value="D" checked=""> <span class="letter">D.</span> When the style is for one unique element on the page</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 36 ---------- -->
+      <article class="question" id="q36">
+        <h3><span class="num">36.</span> When is it appropriate to use <code>!important</code>?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q36" value="A"> <span class="letter">A.</span> Only on ID selectors</label></li>
+          <li><label><input type="radio" name="q36" value="B" checked=""> <span class="letter">B.</span> Rarely, as a last resort, because it overrides the normal cascade and makes CSS harder to maintain</label></li>
+          <li><label><input type="radio" name="q36" value="C"> <span class="letter">C.</span> On every rule, so your styles always apply</label></li>
+          <li><label><input type="radio" name="q36" value="D"> <span class="letter">D.</span> Only inside inline styles</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 37 ---------- -->
+      <article class="question" id="q37">
+        <h3><span class="num">37.</span> What color will this paragraph's text be?</h3>
+        <pre><code>&lt;p id="welcome" class="intro"&gt;Welcome to Web Design Club!&lt;/p&gt;
+
+p        { color: black; }
+.intro   { color: blue;  }
+#welcome { color: green; }</code></pre>
+        <ol class="choices">
+          <li><label><input type="radio" name="q37" value="A"> <span class="letter">A.</span> Black</label></li>
+          <li><label><input type="radio" name="q37" value="B"> <span class="letter">B.</span> A mix of all three</label></li>
+          <li><label><input type="radio" name="q37" value="C"> <span class="letter">C.</span> Green</label></li>
+          <li><label><input type="radio" name="q37" value="D" checked=""> <span class="letter">D.</span> Blue</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 38 ---------- -->
+      <article class="question" id="q38">
+        <h3><span class="num">38.</span> Two rules use the same selector and have the same specificity. Which one wins?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q38" value="A" checked=""> <span class="letter">A.</span> The one that appears later in the stylesheet</label></li>
+          <li><label><input type="radio" name="q38" value="B"> <span class="letter">B.</span> Neither — the browser uses its default style</label></li>
+          <li><label><input type="radio" name="q38" value="C"> <span class="letter">C.</span> The one with fewer declarations</label></li>
+          <li><label><input type="radio" name="q38" value="D"> <span class="letter">D.</span> The one that appears first in the stylesheet</label></li>
+        </ol>
+      </article>
+    </section>
+
+    <!-- ============================================================
+         UNIT 3 · ADVANCED CSS SELECTORS  (Questions 39–48)
+         ============================================================ -->
+    <section class="unit" id="unit-3">
+      <h2>Unit 3 · Advanced CSS Selectors <span class="range">Questions 39–48</span></h2>
+
+      <!-- ---------- Question 39 ---------- -->
+      <article class="question" id="q39">
+        <h3><span class="num">39.</span> What does the selector <code>nav a</code> select?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q39" value="A"> <span class="letter">A.</span> The first <code>&lt;a&gt;</code> that comes after a <code>&lt;nav&gt;</code></label></li>
+          <li><label><input type="radio" name="q39" value="B"> <span class="letter">B.</span> Every <code>&lt;nav&gt;</code> and every <code>&lt;a&gt;</code> on the page</label></li>
+          <li><label><input type="radio" name="q39" value="C"> <span class="letter">C.</span> Every <code>&lt;a&gt;</code> anywhere inside a <code>&lt;nav&gt;</code></label></li>
+          <li><label><input type="radio" name="q39" value="D" checked=""> <span class="letter">D.</span> Only <code>&lt;a&gt;</code> elements that are direct children of <code>&lt;nav&gt;</code></label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 40 ---------- -->
+      <article class="question" id="q40">
+        <h3><span class="num">40.</span> What does the selector <code>ul &gt; li</code> select?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q40" value="A"> <span class="letter">A.</span> Only <code>&lt;li&gt;</code> elements that are direct children of a <code>&lt;ul&gt;</code></label></li>
+          <li><label><input type="radio" name="q40" value="B" checked=""> <span class="letter">B.</span> Every <code>&lt;ul&gt;</code> that contains an <code>&lt;li&gt;</code></label></li>
+          <li><label><input type="radio" name="q40" value="C"> <span class="letter">C.</span> <code>&lt;li&gt;</code> elements that come right after a <code>&lt;ul&gt;</code></label></li>
+          <li><label><input type="radio" name="q40" value="D"> <span class="letter">D.</span> Every <code>&lt;li&gt;</code> anywhere inside a <code>&lt;ul&gt;</code>, at any depth</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 41 ---------- -->
+      <article class="question" id="q41">
+        <h3><span class="num">41.</span> What does the selector <code>h2 + p</code> select?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q41" value="A"> <span class="letter">A.</span> Every <code>&lt;p&gt;</code> inside an <code>&lt;h2&gt;</code></label></li>
+          <li><label><input type="radio" name="q41" value="B" checked=""> <span class="letter">B.</span> The <code>&lt;p&gt;</code> that comes immediately after an <code>&lt;h2&gt;</code></label></li>
+          <li><label><input type="radio" name="q41" value="C"> <span class="letter">C.</span> Every <code>&lt;h2&gt;</code> and every <code>&lt;p&gt;</code></label></li>
+          <li><label><input type="radio" name="q41" value="D"> <span class="letter">D.</span> Every <code>&lt;p&gt;</code> that comes before an <code>&lt;h2&gt;</code></label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 42 ---------- -->
+      <article class="question" id="q42">
+        <h3><span class="num">42.</span> Which selector styles only the links that open in a new tab?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q42" value="A"> <span class="letter">A.</span> <code>a.target-blank</code></label></li>
+          <li><label><input type="radio" name="q42" value="B" checked=""> <span class="letter">B.</span> <code>a[target="_blank"]</code></label></li>
+          <li><label><input type="radio" name="q42" value="C"> <span class="letter">C.</span> <code>a:blank</code></label></li>
+          <li><label><input type="radio" name="q42" value="D"> <span class="letter">D.</span> <code>#a_blank</code></label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 43 ---------- -->
+      <article class="question" id="q43">
+        <h3><span class="num">43.</span> Which pseudo-class styles an input while the user is typing in it or has tabbed to it?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q43" value="A"> <span class="letter">A.</span> <code>:hover</code></label></li>
+          <li><label><input type="radio" name="q43" value="B" checked=""> <span class="letter">B.</span> <code>:visited</code></label></li>
+          <li><label><input type="radio" name="q43" value="C"> <span class="letter">C.</span> <code>:focus</code></label></li>
+          <li><label><input type="radio" name="q43" value="D"> <span class="letter">D.</span> <code>::before</code></label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 44 ---------- -->
+      <article class="question" id="q44">
+        <h3><span class="num">44.</span> Which property is required for a <code>::before</code> pseudo-element to appear?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q44" value="A"> <span class="letter">A.</span> <code>position: fixed</code></label></li>
+          <li><label><input type="radio" name="q44" value="B" checked=""> <span class="letter">B.</span> <code>content</code></label></li>
+          <li><label><input type="radio" name="q44" value="C"> <span class="letter">C.</span> <code>z-index</code></label></li>
+          <li><label><input type="radio" name="q44" value="D"> <span class="letter">D.</span> <code>display: none</code></label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 45 ---------- -->
+      <article class="question" id="q45">
+        <h3><span class="num">45.</span> The variable below is defined. Which line uses it correctly?</h3>
+        <pre><code>:root {
+  --navy: #1F3864;
+}</code></pre>
+        <ol class="choices">
+          <li><label><input type="radio" name="q45" value="A" checked=""> <span class="letter">A.</span> <code>color: --navy;</code></label></li>
+          <li><label><input type="radio" name="q45" value="B"> <span class="letter">B.</span> <code>color: $navy;</code></label></li>
+          <li><label><input type="radio" name="q45" value="C"> <span class="letter">C.</span> <code>color: variable(navy);</code></label></li>
+          <li><label><input type="radio" name="q45" value="D"> <span class="letter">D.</span> <code>color: var(--navy);</code></label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 46 ---------- -->
+      <article class="question" id="q46">
+        <h3><span class="num">46.</span> What does the <code>h2</code> rule in this nested CSS select?</h3>
+        <pre><code>.card {
+  padding: 1rem;
+
+  &amp; h2 {
+    color: navy;
+  }
+}</code></pre>
+        <ol class="choices">
+          <li><label><input type="radio" name="q46" value="A" checked=""> <span class="letter">A.</span> Only elements that are both an <code>&lt;h2&gt;</code> and have the class <code>card</code></label></li>
+          <li><label><input type="radio" name="q46" value="B"> <span class="letter">B.</span> Every <code>&lt;h2&gt;</code> on the page</label></li>
+          <li><label><input type="radio" name="q46" value="C"> <span class="letter">C.</span> Nothing — CSS does not allow nesting</label></li>
+          <li><label><input type="radio" name="q46" value="D"> <span class="letter">D.</span> <code>&lt;h2&gt;</code> elements inside an element with the class <code>card</code></label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 47 ---------- -->
+      <article class="question" id="q47">
+        <h3><span class="num">47.</span> What does <code>transform: translateX(50px);</code> do?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q47" value="A" checked=""> <span class="letter">A.</span> Moves the element 50px to the right without changing the layout around it</label></li>
+          <li><label><input type="radio" name="q47" value="B"> <span class="letter">B.</span> Adds 50px of margin to the left side</label></li>
+          <li><label><input type="radio" name="q47" value="C"> <span class="letter">C.</span> Rotates the element 50 degrees</label></li>
+          <li><label><input type="radio" name="q47" value="D"> <span class="letter">D.</span> Makes the element 50px wider</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 48 ---------- -->
+      <article class="question" id="q48">
+        <h3><span class="num">48.</span> Which two pieces are needed to create a CSS keyframe animation?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q48" value="A" checked=""> <span class="letter">A.</span> An <code>@keyframes</code> rule and the <code>animation</code> property</label></li>
+          <li><label><input type="radio" name="q48" value="B"> <span class="letter">B.</span> The <code>transition</code> property and <code>z-index</code></label></li>
+          <li><label><input type="radio" name="q48" value="C"> <span class="letter">C.</span> A <code>:hover</code> rule and the <code>transform</code> property</label></li>
+          <li><label><input type="radio" name="q48" value="D"> <span class="letter">D.</span> A <code>&lt;script&gt;</code> tag and an <code>@media</code> rule</label></li>
+        </ol>
+      </article>
+    </section>
+
+    <!-- ============================================================
+         JAVASCRIPT FUNDAMENTALS  (Questions 49–58)
+         ============================================================ -->
+    <section class="unit" id="unit-4">
+      <h2>JavaScript Fundamentals <span class="range">Questions 49–58</span></h2>
+
+      <!-- ---------- Question 49 ---------- -->
+      <article class="question" id="q49">
+        <h3><span class="num">49.</span> What does <code>console.log()</code> do?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q49" value="A"> <span class="letter">A.</span> Writes text directly onto the web page</label></li>
+          <li><label><input type="radio" name="q49" value="B" checked=""> <span class="letter">B.</span> Prints a message to the browser's console</label></li>
+          <li><label><input type="radio" name="q49" value="C"> <span class="letter">C.</span> Shows a pop-up box on the page</label></li>
+          <li><label><input type="radio" name="q49" value="D"> <span class="letter">D.</span> Saves data to a file</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 50 ---------- -->
+      <article class="question" id="q50">
+        <h3><span class="num">50.</span> What happens when this code runs?</h3>
+        <pre><code>const club = "Web Design";
+club = "Coding";</code></pre>
+        <ol class="choices">
+          <li><label><input type="radio" name="q50" value="A"> <span class="letter">A.</span> Nothing — the second line is skipped</label></li>
+          <li><label><input type="radio" name="q50" value="B"> <span class="letter">B.</span> <code>club</code> now equals "Coding"</label></li>
+          <li><label><input type="radio" name="q50" value="C" checked=""> <span class="letter">C.</span> An error, because a <code>const</code> variable cannot be reassigned</label></li>
+          <li><label><input type="radio" name="q50" value="D"> <span class="letter">D.</span> <code>club</code> now equals "Web DesignCoding"</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 51 ---------- -->
+      <article class="question" id="q51">
+        <h3><span class="num">51.</span> The user types <code>16</code>. What prints to the console?</h3>
+        <pre><code>let age = prompt("How old are you?");
+console.log(age + 1);</code></pre>
+        <ol class="choices">
+          <li><label><input type="radio" name="q51" value="A"> <span class="letter">A.</span> <code>161</code></label></li>
+          <li><label><input type="radio" name="q51" value="B" checked=""> <span class="letter">B.</span> <code>NaN</code></label></li>
+          <li><label><input type="radio" name="q51" value="C"> <span class="letter">C.</span> <code>17</code></label></li>
+          <li><label><input type="radio" name="q51" value="D"> <span class="letter">D.</span> <code>undefined</code></label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 52 ---------- -->
+      <article class="question" id="q52">
+        <h3><span class="num">52.</span> What prints to the console?</h3>
+        <pre><code>function greet(name) {
+  return "Hi, " + name;
+}
+console.log(greet("Sam"));</code></pre>
+        <ol class="choices">
+          <li><label><input type="radio" name="q52" value="A"> <span class="letter">A.</span> <code>undefined</code></label></li>
+          <li><label><input type="radio" name="q52" value="B" checked=""> <span class="letter">B.</span> <code>Hi, Sam</code></label></li>
+          <li><label><input type="radio" name="q52" value="C"> <span class="letter">C.</span> <code>greet(Sam)</code></label></li>
+          <li><label><input type="radio" name="q52" value="D"> <span class="letter">D.</span> <code>Hi, name</code></label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 53 ---------- -->
+      <article class="question" id="q53">
+        <h3><span class="num">53.</span> What happens when this code runs?</h3>
+        <pre><code>function setScore() {
+  let score = 10;
+}
+setScore();
+console.log(score);</code></pre>
+        <ol class="choices">
+          <li><label><input type="radio" name="q53" value="A"> <span class="letter">A.</span> <code>10</code> prints</label></li>
+          <li><label><input type="radio" name="q53" value="B" checked=""> <span class="letter">B.</span> An error, because <code>score</code> only exists inside the function</label></li>
+          <li><label><input type="radio" name="q53" value="C"> <span class="letter">C.</span> <code>score</code> prints</label></li>
+          <li><label><input type="radio" name="q53" value="D"> <span class="letter">D.</span> <code>0</code> prints</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 54 ---------- -->
+      <article class="question" id="q54">
+        <h3><span class="num">54.</span> What does <code>5 === "5"</code> evaluate to?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q54" value="A" checked=""> <span class="letter">A.</span> <code>true</code></label></li>
+          <li><label><input type="radio" name="q54" value="B"> <span class="letter">B.</span> <code>undefined</code></label></li>
+          <li><label><input type="radio" name="q54" value="C"> <span class="letter">C.</span> <code>false</code></label></li>
+          <li><label><input type="radio" name="q54" value="D"> <span class="letter">D.</span> <code>"5"</code></label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 55 ---------- -->
+      <article class="question" id="q55">
+        <h3><span class="num">55.</span> What prints to the console?</h3>
+        <pre><code>let temp = 45;
+if (temp &gt; 70) {
+  console.log("Shorts");
+} else if (temp &gt; 40) {
+  console.log("Jacket");
+} else {
+  console.log("Coat");
+}</code></pre>
+        <ol class="choices">
+          <li><label><input type="radio" name="q55" value="A"> <span class="letter">A.</span> <code>Jacket</code> and <code>Coat</code></label></li>
+          <li><label><input type="radio" name="q55" value="B"> <span class="letter">B.</span> <code>Shorts</code></label></li>
+          <li><label><input type="radio" name="q55" value="C" checked=""> <span class="letter">C.</span> <code>Coat</code></label></li>
+          <li><label><input type="radio" name="q55" value="D"> <span class="letter">D.</span> <code>Jacket</code></label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 56 ---------- -->
+      <article class="question" id="q56">
+        <h3><span class="num">56.</span> What prints to the console (one number per line)?</h3>
+        <pre><code>for (let i = 0; i &lt; 3; i++) {
+  console.log(i);
+}</code></pre>
+        <ol class="choices">
+          <li><label><input type="radio" name="q56" value="A"> <span class="letter">A.</span> <code>0 1 2</code></label></li>
+          <li><label><input type="radio" name="q56" value="B" checked=""> <span class="letter">B.</span> <code>0 1 2 3</code></label></li>
+          <li><label><input type="radio" name="q56" value="C"> <span class="letter">C.</span> <code>1 2 3</code></label></li>
+          <li><label><input type="radio" name="q56" value="D"> <span class="letter">D.</span> <code>3</code></label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 57 ---------- -->
+      <article class="question" id="q57">
+        <h3><span class="num">57.</span> What prints to the console?</h3>
+        <pre><code>let colors = ["red", "green", "blue"];
+console.log(colors[1]);</code></pre>
+        <ol class="choices">
+          <li><label><input type="radio" name="q57" value="A"> <span class="letter">A.</span> <code>undefined</code></label></li>
+          <li><label><input type="radio" name="q57" value="B" checked=""> <span class="letter">B.</span> <code>red</code></label></li>
+          <li><label><input type="radio" name="q57" value="C"> <span class="letter">C.</span> <code>green</code></label></li>
+          <li><label><input type="radio" name="q57" value="D"> <span class="letter">D.</span> <code>blue</code></label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 58 ---------- -->
+      <article class="question" id="q58">
+        <h3><span class="num">58.</span> In pair programming, what do the driver and navigator do?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q58" value="A"> <span class="letter">A.</span> Both partners type at the same time on separate computers</label></li>
+          <li><label><input type="radio" name="q58" value="B"> <span class="letter">B.</span> The navigator writes all of the code while the driver watches</label></li>
+          <li><label><input type="radio" name="q58" value="C"> <span class="letter">C.</span> One partner writes the HTML and the other writes the CSS without talking</label></li>
+          <li><label><input type="radio" name="q58" value="D" checked=""> <span class="letter">D.</span> The driver types the code while the navigator reviews and guides</label></li>
+        </ol>
+      </article>
+    </section>
+
+    <!-- ============================================================
+         UNIT 4 · UX/UI DESIGN THEORY  (Questions 59–72)
+         ============================================================ -->
+    <section class="unit" id="unit-5">
+      <h2>Unit 4 · UX/UI Design Theory <span class="range">Questions 59–72</span></h2>
+
+      <!-- ---------- Question 59 ---------- -->
+      <article class="question" id="q59">
+        <h3><span class="num">59.</span> What does C.R.A.P. stand for in design?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q59" value="A"> <span class="letter">A.</span> Color, Rhythm, Accessibility, Padding</label></li>
+          <li><label><input type="radio" name="q59" value="B"> <span class="letter">B.</span> Contrast, Readability, Animation, Position</label></li>
+          <li><label><input type="radio" name="q59" value="C"> <span class="letter">C.</span> Consistency, Responsiveness, Alignment, Performance</label></li>
+          <li><label><input type="radio" name="q59" value="D" checked=""> <span class="letter">D.</span> Contrast, Repetition, Alignment, Proximity</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 60 ---------- -->
+      <article class="question" id="q60">
+        <h3><span class="num">60.</span> The club's meeting date, time, and room are grouped together in one box, separate from the sign-up form. Which principle is this?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q60" value="A" checked=""> <span class="letter">A.</span> Proximity</label></li>
+          <li><label><input type="radio" name="q60" value="B"> <span class="letter">B.</span> Alignment</label></li>
+          <li><label><input type="radio" name="q60" value="C"> <span class="letter">C.</span> Repetition</label></li>
+          <li><label><input type="radio" name="q60" value="D"> <span class="letter">D.</span> Contrast</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 61 ---------- -->
+      <article class="question" id="q61">
+        <h3><span class="num">61.</span> The Web Design Club site uses the same nav bar, colors, and heading font on every page. Which principle is this?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q61" value="A"> <span class="letter">A.</span> Contrast</label></li>
+          <li><label><input type="radio" name="q61" value="B"> <span class="letter">B.</span> Proximity</label></li>
+          <li><label><input type="radio" name="q61" value="C" checked=""> <span class="letter">C.</span> Repetition</label></li>
+          <li><label><input type="radio" name="q61" value="D"> <span class="letter">D.</span> Alignment</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 62 ---------- -->
+      <article class="question" id="q62">
+        <h3><span class="num">62.</span> The text, images, and buttons on a page all line up along the same left edge. Which principle is this?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q62" value="A"> <span class="letter">A.</span> Proximity</label></li>
+          <li><label><input type="radio" name="q62" value="B"> <span class="letter">B.</span> Contrast</label></li>
+          <li><label><input type="radio" name="q62" value="C"> <span class="letter">C.</span> Repetition</label></li>
+          <li><label><input type="radio" name="q62" value="D" checked=""> <span class="letter">D.</span> Alignment</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 63 ---------- -->
+      <article class="question" id="q63">
+        <h3><span class="num">63.</span> What is the key difference between vector and raster images?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q63" value="A" checked=""> <span class="letter">A.</span> Vector images use math-based shapes and scale without losing quality; raster images are made of pixels</label></li>
+          <li><label><input type="radio" name="q63" value="B"> <span class="letter">B.</span> Raster images cannot be used on the web</label></li>
+          <li><label><input type="radio" name="q63" value="C"> <span class="letter">C.</span> Vector images are always photographs; raster images are always logos</label></li>
+          <li><label><input type="radio" name="q63" value="D"> <span class="letter">D.</span> Raster images scale without losing quality; vector images are made of pixels</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 64 ---------- -->
+      <article class="question" id="q64">
+        <h3><span class="num">64.</span> Which file format is best for a club logo that must look sharp at any size?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q64" value="A"> <span class="letter">A.</span> JPG</label></li>
+          <li><label><input type="radio" name="q64" value="B"> <span class="letter">B.</span> GIF</label></li>
+          <li><label><input type="radio" name="q64" value="C"> <span class="letter">C.</span> BMP</label></li>
+          <li><label><input type="radio" name="q64" value="D" checked=""> <span class="letter">D.</span> SVG</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 65 ---------- -->
+      <article class="question" id="q65">
+        <h3><span class="num">65.</span> Which file format is the best choice for a photograph on a web page?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q65" value="A" checked=""> <span class="letter">A.</span> JPG or WebP</label></li>
+          <li><label><input type="radio" name="q65" value="B"> <span class="letter">B.</span> SVG</label></li>
+          <li><label><input type="radio" name="q65" value="C"> <span class="letter">C.</span> TXT</label></li>
+          <li><label><input type="radio" name="q65" value="D"> <span class="letter">D.</span> ICO</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 66 ---------- -->
+      <article class="question" id="q66">
+        <h3><span class="num">66.</span> Why should you optimize images before adding them to a site?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q66" value="A"> <span class="letter">A.</span> Optimizing adds alt text automatically</label></li>
+          <li><label><input type="radio" name="q66" value="B"> <span class="letter">B.</span> Optimizing converts raster images to vector images</label></li>
+          <li><label><input type="radio" name="q66" value="C" checked=""> <span class="letter">C.</span> Smaller files make pages load faster</label></li>
+          <li><label><input type="radio" name="q66" value="D"> <span class="letter">D.</span> Browsers cannot open unoptimized images</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 67 ---------- -->
+      <article class="question" id="q67">
+        <h3><span class="num">67.</span> A photo is 4000px wide, but it will only display 800px wide. What is the best practice?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q67" value="A"> <span class="letter">A.</span> Convert it to SVG</label></li>
+          <li><label><input type="radio" name="q67" value="B" checked=""> <span class="letter">B.</span> Resize it to about 800px wide with a tool like Photopea or Squoosh before adding it</label></li>
+          <li><label><input type="radio" name="q67" value="C"> <span class="letter">C.</span> Add it as-is and let CSS shrink it</label></li>
+          <li><label><input type="radio" name="q67" value="D"> <span class="letter">D.</span> Add it twice so it loads faster</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 68 ---------- -->
+      <article class="question" id="q68">
+        <h3><span class="num">68.</span> Which typography choice usually improves readability?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q68" value="A"> <span class="letter">A.</span> Using a different decorative font for every section</label></li>
+          <li><label><input type="radio" name="q68" value="B"> <span class="letter">B.</span> Using very tight line spacing so more text fits</label></li>
+          <li><label><input type="radio" name="q68" value="C"> <span class="letter">C.</span> Setting all body text in capital letters</label></li>
+          <li><label><input type="radio" name="q68" value="D" checked=""> <span class="letter">D.</span> Using two or three fonts, with clear contrast between headings and body text</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 69 ---------- -->
+      <article class="question" id="q69">
+        <h3><span class="num">69.</span> Which is the best example of giving the user feedback?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q69" value="A"> <span class="letter">A.</span> A large background image on the home page</label></li>
+          <li><label><input type="radio" name="q69" value="B" checked=""> <span class="letter">B.</span> A button changes color on hover, and a message confirms the form was sent</label></li>
+          <li><label><input type="radio" name="q69" value="C"> <span class="letter">C.</span> A footer with the copyright year</label></li>
+          <li><label><input type="radio" name="q69" value="D"> <span class="letter">D.</span> A page title in the browser tab</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 70 ---------- -->
+      <article class="question" id="q70">
+        <h3><span class="num">70.</span> What is the DOM?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q70" value="A"> <span class="letter">A.</span> A CSS file that styles the page</label></li>
+          <li><label><input type="radio" name="q70" value="B"> <span class="letter">B.</span> An image file format</label></li>
+          <li><label><input type="radio" name="q70" value="C" checked=""> <span class="letter">C.</span> The browser's tree of objects representing the page, which JavaScript can read and change</label></li>
+          <li><label><input type="radio" name="q70" value="D"> <span class="letter">D.</span> The server that stores the website</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 71 ---------- -->
+      <article class="question" id="q71">
+        <h3><span class="num">71.</span> What does <code>document.querySelector(".menu")</code> return?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q71" value="A" checked=""> <span class="letter">A.</span> Every element with the class <code>menu</code></label></li>
+          <li><label><input type="radio" name="q71" value="B"> <span class="letter">B.</span> The element with the ID <code>menu</code></label></li>
+          <li><label><input type="radio" name="q71" value="C"> <span class="letter">C.</span> The first element with the class <code>menu</code></label></li>
+          <li><label><input type="radio" name="q71" value="D"> <span class="letter">D.</span> A brand-new element with the class <code>menu</code></label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 72 ---------- -->
+      <article class="question" id="q72">
+        <h3><span class="num">72.</span> What does this code do each time the button is clicked?</h3>
+        <pre><code>const button = document.querySelector("#menu-btn");
+const nav = document.querySelector("nav");
+
+button.addEventListener("click", () =&gt; {
+  nav.classList.toggle("open");
+});</code></pre>
+        <ol class="choices">
+          <li><label><input type="radio" name="q72" value="A" checked=""> <span class="letter">A.</span> Adds the class <code>open</code> to the nav if it is missing, and removes it if it is there</label></li>
+          <li><label><input type="radio" name="q72" value="B"> <span class="letter">B.</span> Adds the class <code>open</code> once, and it can never be removed</label></li>
+          <li><label><input type="radio" name="q72" value="C"> <span class="letter">C.</span> Opens the nav in a new browser tab</label></li>
+          <li><label><input type="radio" name="q72" value="D"> <span class="letter">D.</span> Deletes the nav from the page</label></li>
+        </ol>
+      </article>
+    </section>
+
+    <!-- ============================================================
+         UNIT 5 · PAGE LAYOUT & POSITIONING  (Questions 73–100)
+         ============================================================ -->
+    <section class="unit" id="unit-6">
+      <h2>Unit 5 · Page Layout &amp; Positioning <span class="range">Questions 73–100</span></h2>
+
+      <!-- ---------- Question 73 ---------- -->
+      <article class="question" id="q73">
+        <h3><span class="num">73.</span> What is the order of the box model, from the inside out?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q73" value="A" checked=""> <span class="letter">A.</span> Content → padding → border → margin</label></li>
+          <li><label><input type="radio" name="q73" value="B"> <span class="letter">B.</span> Padding → content → border → margin</label></li>
+          <li><label><input type="radio" name="q73" value="C"> <span class="letter">C.</span> Content → margin → border → padding</label></li>
+          <li><label><input type="radio" name="q73" value="D"> <span class="letter">D.</span> Margin → border → padding → content</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 74 ---------- -->
+      <article class="question" id="q74">
+        <h3><span class="num">74.</span> What is padding?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q74" value="A"> <span class="letter">A.</span> The line drawn around the element</label></li>
+          <li><label><input type="radio" name="q74" value="B"> <span class="letter">B.</span> The width of the content only</label></li>
+          <li><label><input type="radio" name="q74" value="C"> <span class="letter">C.</span> The space outside the border, between elements</label></li>
+          <li><label><input type="radio" name="q74" value="D" checked=""> <span class="letter">D.</span> The space between the content and the border</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 75 ---------- -->
+      <article class="question" id="q75">
+        <h3><span class="num">75.</span> With the default <code>box-sizing: content-box</code>, how wide does this card actually appear on the page?</h3>
+        <pre><code>.card {
+  width: 200px;
+  padding: 20px;
+  border: 5px solid navy;
+}</code></pre>
+        <ol class="choices">
+          <li><label><input type="radio" name="q75" value="A"> <span class="letter">A.</span> 200px</label></li>
+          <li><label><input type="radio" name="q75" value="B"> <span class="letter">B.</span> 225px</label></li>
+          <li><label><input type="radio" name="q75" value="C" checked=""> <span class="letter">C.</span> 250px</label></li>
+          <li><label><input type="radio" name="q75" value="D"> <span class="letter">D.</span> 230px</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 76 ---------- -->
+      <article class="question" id="q76">
+        <h3><span class="num">76.</span> What does <code>box-sizing: border-box;</code> change?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q76" value="A" checked=""> <span class="letter">A.</span> The <code>width</code> includes padding and border, so the box stays the size you set</label></li>
+          <li><label><input type="radio" name="q76" value="B"> <span class="letter">B.</span> The element can no longer have a border</label></li>
+          <li><label><input type="radio" name="q76" value="C"> <span class="letter">C.</span> The border is drawn outside the margin</label></li>
+          <li><label><input type="radio" name="q76" value="D"> <span class="letter">D.</span> The padding is removed</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 77 ---------- -->
+      <article class="question" id="q77">
+        <h3><span class="num">77.</span> What does <code>margin: 10px 20px;</code> mean?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q77" value="A"> <span class="letter">A.</span> 10px on the left and right, 20px on the top and bottom</label></li>
+          <li><label><input type="radio" name="q77" value="B" checked=""> <span class="letter">B.</span> 10px on the top and bottom, 20px on the left and right</label></li>
+          <li><label><input type="radio" name="q77" value="C"> <span class="letter">C.</span> 10px on the top, 20px on the bottom</label></li>
+          <li><label><input type="radio" name="q77" value="D"> <span class="letter">D.</span> 10px on all sides with a 20px border</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 78 ---------- -->
+      <article class="question" id="q78">
+        <h3><span class="num">78.</span> A block element has a set <code>width</code>. What does <code>margin: 0 auto;</code> do?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q78" value="A"> <span class="letter">A.</span> Removes all of its margins</label></li>
+          <li><label><input type="radio" name="q78" value="B" checked=""> <span class="letter">B.</span> Centers it horizontally</label></li>
+          <li><label><input type="radio" name="q78" value="C"> <span class="letter">C.</span> Makes it fill the whole page</label></li>
+          <li><label><input type="radio" name="q78" value="D"> <span class="letter">D.</span> Centers it vertically</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 79 ---------- -->
+      <article class="question" id="q79">
+        <h3><span class="num">79.</span> How can you see an element's content, padding, border, and margin sizes in the browser?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q79" value="A"> <span class="letter">A.</span> Zoom the page to 200%</label></li>
+          <li><label><input type="radio" name="q79" value="B"> <span class="letter">B.</span> View the page source</label></li>
+          <li><label><input type="radio" name="q79" value="C" checked=""> <span class="letter">C.</span> Right-click → Inspect, then look at the box model diagram in DevTools</label></li>
+          <li><label><input type="radio" name="q79" value="D"> <span class="letter">D.</span> Run the page through the HTML validator</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 80 ---------- -->
+      <article class="question" id="q80">
+        <h3><span class="num">80.</span> Text spills out of a box with a fixed height. What does <code>overflow: hidden;</code> do?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q80" value="A"> <span class="letter">A.</span> Always adds scrollbars to the box</label></li>
+          <li><label><input type="radio" name="q80" value="B"> <span class="letter">B.</span> Moves the extra text into the next box</label></li>
+          <li><label><input type="radio" name="q80" value="C"> <span class="letter">C.</span> Makes the box grow to fit the text</label></li>
+          <li><label><input type="radio" name="q80" value="D" checked=""> <span class="letter">D.</span> Clips the extra content so it is not visible</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 81 ---------- -->
+      <article class="question" id="q81">
+        <h3><span class="num">81.</span> In normal flow, how are block elements like <code>&lt;p&gt;</code> and <code>&lt;div&gt;</code> arranged?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q81" value="A"> <span class="letter">A.</span> In a grid of equal columns</label></li>
+          <li><label><input type="radio" name="q81" value="B" checked=""> <span class="letter">B.</span> Stacked top to bottom, each starting on a new line</label></li>
+          <li><label><input type="radio" name="q81" value="C"> <span class="letter">C.</span> Layered on top of each other in the same spot</label></li>
+          <li><label><input type="radio" name="q81" value="D"> <span class="letter">D.</span> Side by side in a row</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 82 ---------- -->
+      <article class="question" id="q82">
+        <h3><span class="num">82.</span> What is the best modern use of <code>float</code>?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q82" value="A" checked=""> <span class="letter">A.</span> Wrapping text around an image</label></li>
+          <li><label><input type="radio" name="q82" value="B"> <span class="letter">B.</span> Creating a sticky header</label></li>
+          <li><label><input type="radio" name="q82" value="C"> <span class="letter">C.</span> Centering an element vertically</label></li>
+          <li><label><input type="radio" name="q82" value="D"> <span class="letter">D.</span> Building full-page layouts</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 83 ---------- -->
+      <article class="question" id="q83">
+        <h3><span class="num">83.</span> What does <code>clear: both;</code> do to an element?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q83" value="A"> <span class="letter">A.</span> Removes all of its styles</label></li>
+          <li><label><input type="radio" name="q83" value="B"> <span class="letter">B.</span> Hides it on small screens</label></li>
+          <li><label><input type="radio" name="q83" value="C"> <span class="letter">C.</span> Floats it both left and right</label></li>
+          <li><label><input type="radio" name="q83" value="D" checked=""> <span class="letter">D.</span> Moves it below any floated elements that come before it</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 84 ---------- -->
+      <article class="question" id="q84">
+        <h3><span class="num">84.</span> What is the default <code>position</code> value for every element?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q84" value="A"> <span class="letter">A.</span> <code>fixed</code></label></li>
+          <li><label><input type="radio" name="q84" value="B" checked=""> <span class="letter">B.</span> <code>static</code></label></li>
+          <li><label><input type="radio" name="q84" value="C"> <span class="letter">C.</span> <code>absolute</code></label></li>
+          <li><label><input type="radio" name="q84" value="D"> <span class="letter">D.</span> <code>relative</code></label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 85 ---------- -->
+      <article class="question" id="q85">
+        <h3><span class="num">85.</span> What happens to an element with <code>position: relative; top: 20px;</code>?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q85" value="A"> <span class="letter">A.</span> Nothing — <code>top</code> does not work with <code>relative</code></label></li>
+          <li><label><input type="radio" name="q85" value="B" checked=""> <span class="letter">B.</span> It moves 20px down from where it would normally be, and its original space is kept</label></li>
+          <li><label><input type="radio" name="q85" value="C"> <span class="letter">C.</span> It sticks 20px from the top while scrolling</label></li>
+          <li><label><input type="radio" name="q85" value="D"> <span class="letter">D.</span> It is removed from normal flow and placed 20px from the top of the screen</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 86 ---------- -->
+      <article class="question" id="q86">
+        <h3><span class="num">86.</span> An element with <code>position: absolute;</code> is positioned relative to what?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q86" value="A"> <span class="letter">A.</span> Its nearest positioned ancestor (or the page, if there is none)</label></li>
+          <li><label><input type="radio" name="q86" value="B"> <span class="letter">B.</span> The element that comes right before it</label></li>
+          <li><label><input type="radio" name="q86" value="C" checked=""> <span class="letter">C.</span> Its own normal position</label></li>
+          <li><label><input type="radio" name="q86" value="D"> <span class="letter">D.</span> Always the center of the screen</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 87 ---------- -->
+      <article class="question" id="q87">
+        <h3><span class="num">87.</span> Which value keeps a "Join the Club" button in the corner of the screen even while the user scrolls?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q87" value="A"> <span class="letter">A.</span> <code>relative</code></label></li>
+          <li><label><input type="radio" name="q87" value="B" checked=""> <span class="letter">B.</span> <code>static</code></label></li>
+          <li><label><input type="radio" name="q87" value="C"> <span class="letter">C.</span> <code>fixed</code></label></li>
+          <li><label><input type="radio" name="q87" value="D"> <span class="letter">D.</span> <code>absolute</code></label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 88 ---------- -->
+      <article class="question" id="q88">
+        <h3><span class="num">88.</span> How does an element with <code>position: sticky; top: 0;</code> behave?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q88" value="A"> <span class="letter">A.</span> It is removed from the page when the user scrolls</label></li>
+          <li><label><input type="radio" name="q88" value="B"> <span class="letter">B.</span> It never moves, even when the page scrolls</label></li>
+          <li><label><input type="radio" name="q88" value="C" checked=""> <span class="letter">C.</span> It stays in one spot on the screen at all times</label></li>
+          <li><label><input type="radio" name="q88" value="D"> <span class="letter">D.</span> It scrolls normally until it reaches the top of the screen, then stays there</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 89 ---------- -->
+      <article class="question" id="q89">
+        <h3><span class="num">89.</span> Where do you put <code>display: flex;</code> to line up three cards in a row?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q89" value="A"> <span class="letter">A.</span> On the first card only</label></li>
+          <li><label><input type="radio" name="q89" value="B"> <span class="letter">B.</span> On each card</label></li>
+          <li><label><input type="radio" name="q89" value="C"> <span class="letter">C.</span> On the <code>&lt;html&gt;</code> element only</label></li>
+          <li><label><input type="radio" name="q89" value="D" checked=""> <span class="letter">D.</span> On the parent container that holds the cards</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 90 ---------- -->
+      <article class="question" id="q90">
+        <h3><span class="num">90.</span> In a flex row, what do <code>justify-content</code> and <code>align-items</code> control?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q90" value="A"> <span class="letter">A.</span> <code>justify-content</code> aligns vertically; <code>align-items</code> aligns horizontally</label></li>
+          <li><label><input type="radio" name="q90" value="B"> <span class="letter">B.</span> Both control the space between letters</label></li>
+          <li><label><input type="radio" name="q90" value="C" checked=""> <span class="letter">C.</span> <code>justify-content</code> aligns items along the main axis (horizontal); <code>align-items</code> aligns them on the cross axis (vertical)</label></li>
+          <li><label><input type="radio" name="q90" value="D"> <span class="letter">D.</span> <code>justify-content</code> aligns text; <code>align-items</code> aligns images</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 91 ---------- -->
+      <article class="question" id="q91">
+        <h3><span class="num">91.</span> After setting <code>flex-direction: column;</code>, which direction is the main axis?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q91" value="A"> <span class="letter">A.</span> Diagonal</label></li>
+          <li><label><input type="radio" name="q91" value="B"> <span class="letter">B.</span> Right to left</label></li>
+          <li><label><input type="radio" name="q91" value="C" checked=""> <span class="letter">C.</span> Top to bottom</label></li>
+          <li><label><input type="radio" name="q91" value="D"> <span class="letter">D.</span> Left to right</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 92 ---------- -->
+      <article class="question" id="q92">
+        <h3><span class="num">92.</span> Cards squeeze onto one line on small screens. Which property lets them move onto a new line?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q92" value="A"> <span class="letter">A.</span> <code>flex-wrap: wrap;</code></label></li>
+          <li><label><input type="radio" name="q92" value="B" checked=""> <span class="letter">B.</span> <code>overflow: wrap;</code></label></li>
+          <li><label><input type="radio" name="q92" value="C"> <span class="letter">C.</span> <code>flex-direction: wrap;</code></label></li>
+          <li><label><input type="radio" name="q92" value="D"> <span class="letter">D.</span> <code>white-space: wrap;</code></label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 93 ---------- -->
+      <article class="question" id="q93">
+        <h3><span class="num">93.</span> What layout does <code>grid-template-columns: repeat(3, 1fr);</code> create?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q93" value="A"> <span class="letter">A.</span> Three rows of equal height</label></li>
+          <li><label><input type="radio" name="q93" value="B" checked=""> <span class="letter">B.</span> Three columns of equal width</label></li>
+          <li><label><input type="radio" name="q93" value="C"> <span class="letter">C.</span> One column that is 3 times wider than the rest</label></li>
+          <li><label><input type="radio" name="q93" value="D"> <span class="letter">D.</span> Three columns that are each 1 pixel wide</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 94 ---------- -->
+      <article class="question" id="q94">
+        <h3><span class="num">94.</span> In a three-column grid, what does <code>.featured { grid-column: 1 / 3; }</code> do?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q94" value="A"> <span class="letter">A.</span> Makes the item one-third of the page wide</label></li>
+          <li><label><input type="radio" name="q94" value="B"> <span class="letter">B.</span> Makes the item span all three columns</label></li>
+          <li><label><input type="radio" name="q94" value="C"> <span class="letter">C.</span> Places the item in column 3 only</label></li>
+          <li><label><input type="radio" name="q94" value="D" checked=""> <span class="letter">D.</span> Makes the item span the first two columns (from grid line 1 to grid line 3)</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 95 ---------- -->
+      <article class="question" id="q95">
+        <h3><span class="num">95.</span> What is the main difference between CSS Grid and Flexbox?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q95" value="A"> <span class="letter">A.</span> Flexbox is outdated and should not be used</label></li>
+          <li><label><input type="radio" name="q95" value="B" checked=""> <span class="letter">B.</span> Grid lays things out in two dimensions (rows and columns); Flexbox lays things out in one (a row or a column)</label></li>
+          <li><label><input type="radio" name="q95" value="C"> <span class="letter">C.</span> Flexbox is two-dimensional; Grid is one-dimensional</label></li>
+          <li><label><input type="radio" name="q95" value="D"> <span class="letter">D.</span> Grid only works on images</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 96 ---------- -->
+      <article class="question" id="q96">
+        <h3><span class="num">96.</span> Which is the best tool for each job: lining up five nav links in a row, and laying out a whole page with a header, sidebar, main area, and footer?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q96" value="A"> <span class="letter">A.</span> Grid for the nav links; Flexbox for the page layout</label></li>
+          <li><label><input type="radio" name="q96" value="B"> <span class="letter">B.</span> Flexbox for the nav links; Grid for the page layout</label></li>
+          <li><label><input type="radio" name="q96" value="C" checked=""> <span class="letter">C.</span> Float for the nav links; positioning for the page layout</label></li>
+          <li><label><input type="radio" name="q96" value="D"> <span class="letter">D.</span> Tables for both</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 97 ---------- -->
+      <article class="question" id="q97">
+        <h3><span class="num">97.</span> When do the styles inside <code>@media (min-width: 768px) { ... }</code> apply?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q97" value="A"> <span class="letter">A.</span> Only when the viewport is exactly 768px wide</label></li>
+          <li><label><input type="radio" name="q97" value="B"> <span class="letter">B.</span> Only when the page is printed</label></li>
+          <li><label><input type="radio" name="q97" value="C"> <span class="letter">C.</span> Only when the viewport is narrower than 768px</label></li>
+          <li><label><input type="radio" name="q97" value="D" checked=""> <span class="letter">D.</span> Only when the viewport is 768px wide or wider</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 98 ---------- -->
+      <article class="question" id="q98">
+        <h3><span class="num">98.</span> What does a mobile-first strategy mean?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q98" value="A"> <span class="letter">A.</span> Only test the site on phones</label></li>
+          <li><label><input type="radio" name="q98" value="B"> <span class="letter">B.</span> Make a separate website for phones</label></li>
+          <li><label><input type="radio" name="q98" value="C" checked=""> <span class="letter">C.</span> Write the base styles for small screens first, then add <code>min-width</code> media queries for larger screens</label></li>
+          <li><label><input type="radio" name="q98" value="D"> <span class="letter">D.</span> Build the desktop site first, then delete things for phones</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 99 ---------- -->
+      <article class="question" id="q99">
+        <h3><span class="num">99.</span> Why do many sites switch to a hamburger menu on small screens?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q99" value="A"> <span class="letter">A.</span> Because <code>&lt;nav&gt;</code> does not work on phones</label></li>
+          <li><label><input type="radio" name="q99" value="B"> <span class="letter">B.</span> To improve the site's search ranking</label></li>
+          <li><label><input type="radio" name="q99" value="C" checked=""> <span class="letter">C.</span> To save space by hiding the links until the user taps to open them</label></li>
+          <li><label><input type="radio" name="q99" value="D"> <span class="letter">D.</span> To make the page load faster on desktop computers</label></li>
+        </ol>
+      </article>
+
+      <!-- ---------- Question 100 ---------- -->
+      <article class="question" id="q100">
+        <h3><span class="num">100.</span> Which follows good navigation principles?</h3>
+        <ol class="choices">
+          <li><label><input type="radio" name="q100" value="A" checked=""> <span class="letter">A.</span> The nav is in the same place on every page, and the current page is highlighted</label></li>
+          <li><label><input type="radio" name="q100" value="B"> <span class="letter">B.</span> The nav has twenty links, each a full sentence long</label></li>
+          <li><label><input type="radio" name="q100" value="C"> <span class="letter">C.</span> The links are in a different order on each page to keep things interesting</label></li>
+          <li><label><input type="radio" name="q100" value="D"> <span class="letter">D.</span> The nav is hidden on desktop and only shows on phones</label></li>
+        </ol>
+      </article>
+    </section>
+
+    <footer class="card submit">
+      <h2>How to submit</h2>
+      <p>When the bar at the top says <strong>100 / 100 answered</strong>, save your answers:</p>
+      <p><button type="button" class="save-btn big-save">💾 Save my answers</button></p>
+      <p>Then run these commands in your terminal:</p>
+      <div class="example">git add .
+git commit -m "Finished Units 0-5 exam"
+git push</div>
+      <p>Then open your repo on GitHub, check that <code>index.html</code> shows your <code>checked</code> answers, and post your repo link in Teams.</p>
+    </footer>
+  </main>
+
+  <div id="toast" role="status"></div>
+
+  <script>
+    // Tracks your progress and saves your answers into this file as "checked".
+    // After the first save, every click saves to the same file automatically.
+    const questions = document.querySelectorAll(".question");
+    const inputs = document.querySelectorAll(".choices input");
+    const nameEl = document.querySelector("#student-name");
+    const statusEl = document.querySelector("#save-status");
+    const toast = document.querySelector("#toast");
+    const STORE = "wdd-units-0-5-exam";
+    const canPick = typeof window.showSaveFilePicker === "function";
+    let fileHandle = null;    // the file we auto-save to
+    let savedHandle = null;   // a file remembered from before a refresh
+    let dirty = false;
+    let writing = Promise.resolve();
+    let autoTimer, toastTimer;
+
+    function showToast(msg, ms = 3500) {
+      toast.innerHTML = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), ms);
+    }
+
+    // ---------- answers as data ----------
+    function currentState() {
+      const picks = {};
+      inputs.forEach((i) => { if (i.checked) picks[i.name] = i.value; });
+      return { name: nameEl.value.trim(), picks };
+    }
+    function stateFromHtml(html) {
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      const picks = {};
+      doc.querySelectorAll(".choices input[checked]").forEach((i) => { picks[i.name] = i.getAttribute("value"); });
+      const n = doc.querySelector("#student-name");
+      return { name: n ? (n.getAttribute("value") || "").trim() : "", picks };
+    }
+    const sameState = (a, b) => JSON.stringify([a.name, Object.entries(a.picks).sort()]) === JSON.stringify([b.name, Object.entries(b.picks).sort()]);
+
+    // What this file held when it was opened (used to make sure we keep saving to the same file).
+    const startState = {
+      name: (nameEl.getAttribute("value") || "").trim(),
+      picks: Object.fromEntries([...inputs].filter((i) => i.hasAttribute("checked")).map((i) => [i.name, i.value])),
+    };
+
+    // ---------- progress ----------
+    function render() {
+      const missing = [];
+      questions.forEach((q) => {
+        const done = !!q.querySelector("input:checked");
+        q.classList.toggle("answered", done);
+        if (!done) missing.push(q.id.slice(1));
+      });
+      const answered = questions.length - missing.length;
+      document.querySelector("#count").textContent = `${answered} / ${questions.length} answered`;
+      document.querySelector("#bar-fill").style.width = `${(answered / questions.length) * 100}%`;
+      const todo = document.querySelector("#todo");
+      if (!missing.length) todo.textContent = "All done! Your answers are saved — now commit and push.";
+      else if (missing.length === questions.length) todo.textContent = "";
+      else todo.innerHTML = "Still to do: " + missing.map((n) => `<a href="#q${n}">${n}</a>`).join("");
+      nameEl.classList.toggle("missing", !nameEl.value.trim());
+      return missing.length;
+    }
+
+    function setStatus(text, kind) {
+      statusEl.className = "save-status " + kind;
+      statusEl.textContent = text;
+    }
+
+    // ---------- backup in the browser (covers clicks made since the last save) ----------
+    function backup() {
+      try { localStorage.setItem(STORE, JSON.stringify(currentState())); } catch (e) { /* not available */ }
+    }
+    function clearBackup() {
+      try { localStorage.removeItem(STORE); } catch (e) { /* ignore */ }
+    }
+    function restoreBackup() {
+      let saved = null;
+      try { saved = JSON.parse(localStorage.getItem(STORE) || "null"); } catch (e) { return; }
+      if (!saved || !saved.picks) return;
+      if (sameState(saved, startState)) { clearBackup(); return; }
+      nameEl.value = saved.name || nameEl.value;
+      inputs.forEach((i) => { i.checked = saved.picks[i.name] === i.value; });
+      dirty = true;
+      showToast("We brought back answers you hadn't saved yet. Click 💾 Save my answers!", 6000);
+    }
+
+    // ---------- remember the save file across refreshes (IndexedDB) ----------
+    function db() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open("wdd-exam", 1);
+        req.onupgradeneeded = () => req.result.createObjectStore("files");
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+    async function rememberHandle(h) {
+      try {
+        const d = await db();
+        d.transaction("files", "readwrite").objectStore("files").put(h, STORE);
+      } catch (e) { /* ignore */ }
+    }
+    async function loadHandle() {
+      try {
+        const d = await db();
+        return await new Promise((resolve) => {
+          const req = d.transaction("files").objectStore("files").get(STORE);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        });
+      } catch (e) { return null; }
+    }
+
+    // ---------- build the file ----------
+    function buildFile() {
+      const clone = document.documentElement.cloneNode(true);
+      const cloneInputs = clone.querySelectorAll(".choices input");
+      inputs.forEach((live, i) => {
+        if (live.checked) cloneInputs[i].setAttribute("checked", "");
+        else cloneInputs[i].removeAttribute("checked");
+      });
+      const cloneName = clone.querySelector("#student-name");
+      cloneName.setAttribute("value", nameEl.value.trim());
+      cloneName.removeAttribute("class");
+      // put the live display back to its starting state
+      clone.querySelectorAll(".question").forEach((q) => q.classList.remove("answered"));
+      clone.querySelectorAll("[class='']").forEach((el) => el.removeAttribute("class"));
+      clone.querySelector("#count").textContent = `0 / ${questions.length} answered`;
+      clone.querySelector("#bar-fill").removeAttribute("style");
+      clone.querySelector("#todo").textContent = "";
+      const cloneStatus = clone.querySelector("#save-status");
+      cloneStatus.textContent = "";
+      cloneStatus.className = "save-status";
+      const cloneToast = clone.querySelector("#toast");
+      cloneToast.textContent = "";
+      cloneToast.removeAttribute("class");
+
+      let before = "";
+      document.childNodes.forEach((node) => {
+        if (node.nodeType === Node.DOCUMENT_TYPE_NODE) before += "<!DOCTYPE html>\n";
+        if (node.nodeType === Node.COMMENT_NODE) before += `<!--${node.data}-->\n`;
+      });
+      return before + clone.outerHTML + "\n";
+    }
+
+    // ---------- writing ----------
+    function writeToFile() {
+      const text = buildFile();
+      writing = writing.then(async () => {
+        const file = await fileHandle.createWritable();
+        await file.write(text);
+        await file.close();
+      });
+      return writing;
+    }
+
+    async function autoSave() {
+      if (!fileHandle) return;
+      try {
+        await writeToFile();
+        dirty = false;
+        clearBackup();
+        setStatus(`✓ Auto-save on · ${fileHandle.name}`, "saved");
+      } catch (e) {
+        fileHandle = null;
+        setStatus("Not saved — click 💾 Save my answers", "unsaved");
+      }
+    }
+
+    function changed() {
+      dirty = true;
+      render();
+      backup();
+      if (fileHandle) {
+        setStatus("Saving…", "saved");
+        clearTimeout(autoTimer);
+        autoTimer = setTimeout(autoSave, 250);
+      } else {
+        setStatus("Not saved yet", "unsaved");
+      }
+    }
+
+    inputs.forEach((i) => i.addEventListener("change", changed));
+    nameEl.addEventListener("input", changed);
+
+    // Try to reconnect to the file saved before a refresh. Only reuse it if it
+    // holds exactly what this page opened with (so it's really this file).
+    async function reconnect() {
+      if (!savedHandle) return false;
+      const h = savedHandle;
+      savedHandle = null;
+      try {
+        let perm = await h.queryPermission({ mode: "readwrite" });
+        if (perm !== "granted") perm = await h.requestPermission({ mode: "readwrite" });
+        if (perm !== "granted") return false;
+        const onDisk = stateFromHtml(await (await h.getFile()).text());
+        if (!sameState(onDisk, startState)) return false;
+        fileHandle = h;
+        return true;
+      } catch (e) { return false; }
+    }
+
+    async function save() {
+      render();
+      if (!nameEl.value.trim()) {
+        nameEl.focus();
+        showToast("Type your name at the top first.");
+        return;
+      }
+
+      if (!fileHandle) await reconnect();
+
+      if (!fileHandle && canPick) {
+        try {
+          fileHandle = await window.showSaveFilePicker({
+            id: "units-0-5-exam",
+            suggestedName: "index.html",
+            types: [{ description: "Web page", accept: { "text/html": [".html"] } }],
+          });
+          rememberHandle(fileHandle);
+        } catch (e) {
+          if (e.name === "AbortError") return; // closed the save window
+        }
+      }
+
+      if (fileHandle) {
+        try {
+          await writeToFile();
+          dirty = false;
+          clearBackup();
+          setStatus(`✓ Auto-save on · ${fileHandle.name}`, "saved");
+          if (fileHandle.name !== "index.html") {
+            showToast(`You saved as <code>${fileHandle.name}</code> — it must be <code>index.html</code>. Click Save again and pick <code>index.html</code>.`, 7000);
+            fileHandle = null;
+            setStatus("Saved with the wrong name", "unsaved");
+          } else {
+            showToast("Saved! Auto-save is on — every click now saves to your file.");
+          }
+          return;
+        } catch (e) {
+          fileHandle = null; // fall back to a download below
+        }
+      }
+
+      // Browsers without the save window (e.g., Firefox): download a copy instead.
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([buildFile()], { type: "text/html" }));
+      a.download = "index.html";
+      a.click();
+      URL.revokeObjectURL(a.href);
+      dirty = false;
+      setStatus("✓ Downloaded — move it into your repo folder", "saved");
+      showToast("Downloaded! Move <code>index.html</code> from Downloads into your repo folder and replace the old one.", 7000);
+    }
+
+    document.querySelectorAll(".save-btn").forEach((b) => b.addEventListener("click", save));
+
+    // Warn before leaving if anything isn't saved yet.
+    window.addEventListener("beforeunload", (e) => {
+      if (dirty) { e.preventDefault(); e.returnValue = ""; }
+    });
+
+    // ---------- start up ----------
+    restoreBackup();
+    render();
+    if (dirty) setStatus("Not saved yet", "unsaved");
+    if (canPick) {
+      loadHandle().then((h) => {
+        if (!h) return;
+        savedHandle = h;
+        if (!dirty) setStatus("Click 💾 Save my answers to turn auto-save back on", "unsaved");
+      });
+    }
+  </script>
+
+
+
+
+</body></html>
